@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "lotr-cinema.md.md",
+                "file": "Gta 6.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "lotr-cinema.md"
+              "title": "Gta 6"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "lotr-cinema.md.md",
+                "file": "Gta 6.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "lotr-cinema.md.md",
+                "file": "Gta 6.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "lotr-cinema.md.md",
+                "file": "Gta 6.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,7 +190,8 @@
   },
   "active": "f2718855c49bfcf1",
   "lastOpenFiles": [
-    "[slug].astro",
-    "lotr-cinema.md.md"
+    "lotr-cinema.md.md",
+    "Gta 6.md",
+    "[slug].astro"
   ]
 }
