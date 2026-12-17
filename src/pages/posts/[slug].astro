@@ -1,0 +1,128 @@
+---
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formattedDate = post.data.date.toISOString().split('T')[0];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{post.data.title} — Aymen Coffee-blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f2e4ce;
+      --border-taupe: #c7b299;
+      --text-ink: #241d17;
+      --text-muted: #5c4b3c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(36, 29, 23, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      color: var(--text-ink);
+      font-family: "EB Garamond", Georgia, serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; }
+
+    header { text-align: center; padding: 1rem 0 2rem; }
+    .brand-logo img {
+      width: 200px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      mix-blend-mode: multiply;
+    }
+
+    .back-btn {
+      display: inline-block;
+      text-decoration: none;
+      border: 1px solid var(--border-taupe);
+      color: var(--text-ink);
+      font-size: 1rem;
+      padding: 0.35rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.75rem;
+    }
+    .back-btn:hover { background: var(--text-ink); color: var(--bg-paper); }
+
+    .article-cover {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-taupe);
+    }
+
+    .article-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .article-meta {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-taupe);
+    }
+
+    .article-body :global(p) { font-size: 1.15rem; margin-bottom: 1.1rem; }
+    .article-body :global(h2) {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.5rem;
+      margin: 1.75rem 0 0.75rem;
+    }
+    .article-body :global(blockquote) {
+      border-left: 3px solid var(--border-taupe);
+      padding-left: 1rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin: 1.25rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand-logo" href="/" aria-label="Aymen Coffee-blog Home">
+        <img src="/images/logo.png" alt="Aymen Coffee-blog" />
+      </a>
+    </header>
+
+    <article>
+      <a class="back-btn" href="/">← Back to Posts</a>
+      <img class="article-cover" src={post.data.image} alt={post.data.title} />
+      <h1 class="article-title">{post.data.title}</h1>
+      <div class="article-meta">{post.data.category} • {formattedDate}</div>
+      <div class="article-body">
+        <Content />
+      </div>
+    </article>
+  </div>
+</body>
+</html>
