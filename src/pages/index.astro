@@ -20,15 +20,14 @@ const formatDate = (date: Date) => date.toISOString().split('T')[0];
   <style>
     :root {
       --bg-paper: #f2e4ce;
-      --bg-card: #efe0c9;
+      --bg-card: rgba(239, 224, 201, 0.88);
       --border-taupe: #c7b299;
       --text-ink: #241d17;
       --text-muted: #5c4b3c;
       --accent: #7a5438;
-      --shadow-soft: 0 8px 24px rgba(36, 29, 23, 0.06);
+      --shadow-soft: 0 8px 24px rgba(36, 29, 23, 0.08);
     }
 
-    /* Fixed universal reset (was '-' in original) */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -37,19 +36,75 @@ const formatDate = (date: Date) => date.toISOString().split('T')[0];
 
     body {
       background-color: var(--bg-paper);
-      background-image: radial-gradient(rgba(36, 29, 23, 0.04) 1px, transparent 0);
-      background-size: 24px 24px;
       color: var(--text-ink);
       font-family: "EB Garamond", Georgia, serif;
       line-height: 1.65;
       min-height: 100vh;
-      padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) 4rem;
+      /* Generous breathing room on phones (20px sides) scaling up on laptops */
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2.5rem) 4rem;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated dotted paper texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -48px;
+      background-image: radial-gradient(rgba(36, 29, 23, 0.06) 1px, transparent 0);
+      background-size: 26px 26px;
+      z-index: -2;
+      pointer-events: none;
+      animation: driftDots 28s linear infinite;
+    }
+
+    /* Warm, slow-moving ambient coffee/amber glow */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(168, 120, 78, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(122, 84, 56, 0.12), transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(212, 169, 120, 0.18), transparent 45%);
+      z-index: -1;
+      pointer-events: none;
+      animation: warmShift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftDots {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(26px, 26px);
+      }
+    }
+
+    @keyframes warmShift {
+      0% {
+        transform: translate(0%, 0%) scale(1);
+      }
+      50% {
+        transform: translate(3%, -2%) scale(1.06);
+      }
+      100% {
+        transform: translate(-3%, 3%) scale(1.03);
+      }
+    }
+
+    /* Respect user accessibility preference for reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      body::after {
+        animation: none;
+      }
     }
 
     .container {
       width: 100%;
-      max-width: 980px; /* Wider on laptops to comfortably fit 2 columns */
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -64,7 +119,7 @@ const formatDate = (date: Date) => date.toISOString().split('T')[0];
     }
 
     .brand-logo img {
-      width: clamp(175px, 38vw, 250px);
+      width: clamp(170px, 42vw, 250px);
       height: auto;
       display: block;
       margin: 0 auto;
@@ -78,19 +133,19 @@ const formatDate = (date: Date) => date.toISOString().split('T')[0];
       flex-wrap: wrap;
       gap: 0.4rem 0.55rem;
       margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
-      padding: 0 0.25rem;
     }
 
     .filter-btn {
-      background: transparent;
+      background: rgba(242, 228, 206, 0.55);
       border: 1px solid transparent;
       color: var(--text-muted);
       font-family: "EB Garamond", serif;
       font-size: clamp(0.95rem, 2vw, 1.05rem);
-      padding: 0.3rem 1rem;
+      padding: 0.35rem 1rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
     }
 
     .filter-btn:hover {
@@ -133,11 +188,12 @@ const formatDate = (date: Date) => date.toISOString().split('T')[0];
       text-decoration: none;
       color: inherit;
       background: var(--bg-card);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--border-taupe);
       border-radius: 10px;
-      padding: 1.1rem;
+      padding: clamp(0.95rem, 3vw, 1.15rem);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-      height: 100%; /* Keeps cards in the same row equal height */
+      height: 100%;
     }
 
     .post-card:hover {
@@ -148,7 +204,7 @@ const formatDate = (date: Date) => date.toISOString().split('T')[0];
 
     .post-card-image-wrap {
       width: 100%;
-      aspect-ratio: 16 / 10; /* Consistent framing across phones & laptops */
+      aspect-ratio: 16 / 10;
       overflow: hidden;
       border-radius: 6px;
       margin-bottom: 1rem;
